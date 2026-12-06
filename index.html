@@ -8,140 +8,78 @@ header,main,footer{max-width:1040px}header{padding-block:18px;border-color:rgb(1
 const sections=['الأسئلة الاختيارية'];
 const passage='أَنَا طَالِبٌ فِي مَعْهَدِ اللُّغَةِ الْعَرَبِيَّةِ. أَسْكُنُ مَعَ أُسْرَتِي فِي بَيْتٍ جَمِيلٍ وَنَظِيفٍ. أُسْرَتِي كَبِيرَةٌ، فِيهَا أَبِي وَأُمِّي وَأَخِي وَأُخْتِي. أُحِبُّ أُسْرَتِي كَثِيرًا. أَسْتَيْقِظُ فِي السَّاعَةِ السَّادِسَةِ صَبَاحًا، ثُمَّ أَتَنَاوَلُ الْفَطُورَ مَعَ أُسْرَتِي. بَعْدَ ذَلِكَ أَذْهَبُ إِلَى الْمَعْهَدِ. فِي الْمَعْهَدِ أَدْرُسُ اللُّغَةَ الْعَرَبِيَّةَ مَعَ أُسْتَاذِي وَزُمَلَائِي. أَحْمِلُ حَقِيبَتِي وَفِيهَا كِتَابٌ وَدَفْتَرٌ وَقَلَمٌ. يَبْدَأُ الدَّرْسُ فِي السَّاعَةِ الثَّامِنَةِ، وَيَنْتَهِي فِي السَّاعَةِ الْعَاشِرَةِ.';
 const Q=[];function q(s,type,title,opts,key,pts,audio=''){Q.push({s,type,title,opts,key,pts,audio})}
-q(0,'one','مَا الْعَدَدُ ٦٠ بِالْعَرَبِيَّةِ؟',['سبعون','ستون','ثمانون'],[1],3);q(0,'one','كَيْفَ نَقُولُ ٢١ بِالْعَرَبِيَّةِ؟',['عشرون وواحد','سبعون','واحد وعشرون'],[2],3);q(0,'one','هٰذِهِ زَهْرَةٌ …',['أحمر','حمراء','أخضر'],[1],3);q(0,'one','أَيْنَ الصِّفَةُ فِي «وَجْهٌ جَمِيلٌ»؟',['وجه','جميل'],[1],3);q(0,'one','نَسْأَلُ بِكَمْ عَنِ …',['الزمان','المكان','العدد'],[2],3);
-q(1,'one','أَيْنَ يَدْرُسُ الطَّالِبُ؟',['في بيتي','في معهد اللغة العربية','في حقيبتي'],[1],3);q(1,'one','مَعَ مَنْ يَسْكُنُ الطَّالِبُ؟',['مع أستاذي','مع زملائي','مع أسرتي'],[2],3);q(1,'multi','مَاذَا فِي حَقِيبَةِ الطَّالِبِ؟',['ساعة','كتاب','قلم','دفتر'],[1,2,3],3);q(1,'one','مَتَى يَبْدَأُ الدَّرْسُ؟',['٦:٠٠','٨:٠٠','١٠:٠٠'],[1],3);q(1,'one','مَتَى يَنْتَهِي الدَّرْسُ؟',['١٠:٠٠','٦:٠٠','٨:٠٠'],[0],3);
-q(2,'listen','اِسْتَمِعْ وَاخْتَرِ الْوَقْتَ.',['٨:١٥','٨:٣٠','٧:٤٥'],[1],3,'السَّاعَةُ الثَّامِنَةُ وَالنِّصْفُ');q(2,'listen','اِسْتَمِعْ وَاخْتَرِ الْوَقْتَ.',['٨:٣٠','٧:٤٥','٨:١٥'],[2],3,'السَّاعَةُ الثَّامِنَةُ وَالرُّبْعُ');q(2,'listen','اِسْتَمِعْ وَاخْتَرِ الْعَدَدَ.',['٦٠','٧٠','٨٠'],[1],3,'سَبْعُونَ');q(2,'listen','اِسْتَمِعْ وَاخْتَرِ الْعَدَدَ.',['٢١','٢٠','٨٠'],[0],3,'وَاحِدٌ وَعِشْرُونَ');q(2,'listen','اِسْتَمِعْ. مَا الْكَلِمَةُ الَّتِي تَسْمَعُهَا؟',['قلم','كتاب','ساعة'],[1],3,'كِتَابُ زَيْدٍ جَمِيلٌ');
-q(3,'order','رَتِّبِ الْكَلِمَاتِ. اِبْدَأْ بِـ «أُحِبُّ».',['كَثِيرًا','أُحِبُّ','أُسْرَتِي'],[1,2,0],5);q(3,'order','رَتِّبِ الْكَلِمَاتِ. اِبْدَأْ بِـ «بَعْدَ ذَلِكَ».',['الْمَعْهَدِ','بَعْدَ ذَلِكَ','إِلَى','أَذْهَبُ'],[1,3,2,0],5);q(3,'order','رَتِّبِ الْكَلِمَاتِ. اِبْدَأْ بِـ «كِتَابُ».',['جَمِيلٌ','كِتَابُ','زَيْدٍ'],[1,2,0],5);q(3,'multi','اخْتَرِ الْعِبَارَتَيْنِ الصَّحِيحَتَيْنِ.',['وَجْهٌ جَمِيلٌ','هٰذِهِ زَهْرَةٌ أَحْمَرُ','شَمْسٌ سَاطِعَةٌ'],[0,2],5);q(3,'match','صِلْ كُلَّ وَقْتٍ بِالْعِبَارَةِ الْمُنَاسِبَةِ.',['السَّاعَةُ الثَّامِنَةُ وَالنِّصْفُ','السَّاعَةُ الثَّامِنَةُ وَالرُّبْعُ'],[1,0],5);
-q(4,'voice','اِقْرَأْ بِصَوْتٍ وَاضِحٍ.',['اِسْمِي بِلَالٌ، وَأَنَا طَالِبٌ جَدِيدٌ فِي مَعْهَدِ «الْعَرَبِيَّةِ فِي بُيُوتِكُمْ».'],[],15);q(4,'voice','اِسْتَمِعْ إِلَى السُّؤَالِ وَأَجِبْ عَنِ الطَّالِبِ.',[],[],15,'مَتَى يَسْتَيْقِظُ الطَّالِبُ كُلَّ يَوْمٍ؟');
-
-q(0,'one','نَسْأَلُ بِمَتَى عَنِ …',['الْمَكَانِ','الزَّمَانِ','الْعَدَدِ'],[1],2);
-q(0,'one','مَا مُذَكَّرُ خَضْرَاءَ؟',['أَحْمَرُ','أَخْضَرُ','أَزْرَقُ'],[1],2);
-q(0,'one','الْيَوْمُ بَعْدَ الْإِثْنَيْنِ هُوَ …',['الْجُمُعَةُ','الْأَحَدُ','الثُّلَاثَاءُ'],[2],2);
-q(1,'one','كَيْفَ بَيْتُ الطَّالِبِ؟',['جَمِيلٌ وَنَظِيفٌ','كِتَابٌ وَدَفْتَرٌ','أَبِي وَأُمِّي'],[0],2);
-q(1,'one','مَاذَا يَدْرُسُ الطَّالِبُ؟',['اللُّغَةَ الْعَرَبِيَّةَ','الْفُطُورَ','السَّاعَةَ'],[0],2);
-q(1,'multi','مَنْ فِي أُسْرَةِ الطَّالِبِ؟',['أُسْتَاذِي','أَبِي','أُمِّي','زُمَلَائِي'],[1,2],2);
-q(1,'one','أُسْرَةُ الطَّالِبِ …',['نَظِيفَةٌ','كَبِيرَةٌ','سَاطِعَةٌ'],[1],2);
-q(2,'listen','اِسْتَمِعْ وَاخْتَرِ الْكَلِمَةَ.',['دَفْتَرٌ','قَلَمٌ','بَيْتٌ'],[0],2,'دَفْتَرٌ');
-q(2,'listen','اِسْتَمِعْ وَاخْتَرِ الْوَقْتَ.',['٦:٠٠','٨:٠٠','١٠:٠٠'],[0],2,'السَّاعَةُ السَّادِسَةُ صَبَاحًا');
-q(2,'listen','اِسْتَمِعْ. أَيْنَ الطَّالِبُ؟',['فِي الْبَيْتِ','فِي الْمَعْهَدِ','فِي الْغُرْفَةِ'],[1],2,'أَنَا طَالِبٌ فِي الْمَعْهَدِ');
-q(3,'order','رَتِّبْ. اِبْدَأْ بِـ «أَنَا».',['فِي','الْمَعْهَدِ','أَنَا','طَالِبٌ'],[2,3,0,1],2);
-q(3,'order','رَتِّبْ. اِبْدَأْ بِـ «أَتَنَاوَلُ».',['أُسْرَتِي','مَعَ','أَتَنَاوَلُ','الْفُطُورَ'],[2,3,1,0],2);
-q(3,'one','أَذْهَبُ إِلَى الْمَعْهَدِ … الْفُطُورِ.',['مِنَ','فِي','بَعْدَ'],[2],2);
-q(3,'one','الْغُرْفَةُ … وَنَظِيفَةٌ.',['جَمِيلَةٌ','طَوِيلٌ','سَرِيعٌ'],[0],2);
-Q.sort((a,b)=>a.s-b.s);
-for(const x of Q)x.pts=x.type==='voice'?15:x.type==='match'||x.title.includes('حَقِيبَةِ الطَّالِبِ')?3:2;
-const fullBank=Q.map(x=>({...x}));
-function replaceItem(i,title,opts,key,audio='',type='one'){fullBank[i]={...fullBank[i],title,opts,key,audio,type}}
-replaceItem(11,'مَعَ مَنْ يَدْرُسُ الطَّالِبُ؟',['مَعَ أُسْتَاذِهِ وَزُمَلَائِهِ','مَعَ أَبِيهِ وَأُمِّهِ','مَعَ أَخِيهِ وَأُخْتِهِ'],[0]);
-replaceItem(12,'مَاذَا يَتَنَاوَلُ الطَّالِبُ مَعَ أُسْرَتِهِ؟',['الْمَاءَ','الْفُطُورَ','الْكِتَابَ'],[1]);
-replaceItem(29,'اخْتَرِ الْفِعْلَ فِي «أَذْهَبُ إِلَى الْمَعْهَدِ».',['أَذْهَبُ','إِلَى','الْمَعْهَدِ'],[0]);
-const originals=fullBank.filter(x=>x.s===0&&(x.type==='one'||x.type==='multi')).map(x=>({...x,s:0}));
-for(const x of originals)delete x.x;
-const bank=originals.map(x=>({...x}));
-function shuffled(ids){let out=ids.slice();for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}return out}
-function makeOrder(){return shuffled(bank.map((x,i)=>i))}
-function useAttempt(a){
-  if(!a?.order||a.format!=='afb-mcq-v1'||a.order.length!==bank.length||new Set(a.order).size!==bank.length||!a.order.every(n=>Number.isInteger(n)&&bank[n])){
-    Q.splice(0,Q.length,...bank.map(x=>({...x})));
-    return;
-  }
-  Q.splice(0,Q.length,...a.order.map(i=>({...bank[i]})));
-}
-function beginDB(){return new Promise((ok,no)=>{const r=indexedDB.open('afb-mcq-assess-v1',1);r.onupgradeneeded=()=>r.result.createObjectStore('session');r.onsuccess=()=>{db=r.result;const g=db.transaction('session').objectStore('session').get('current');g.onsuccess=()=>{state=g.result;ok()};g.onerror=no};r.onerror=no})}
-function save(){if(!db)return;const tx=db.transaction('session','readwrite');tx.objectStore('session').put(state,'current');tx.onerror=()=>alert('تعذّر الحفظ على الجهاز. تحقّق من مساحة التخزين.')}
-function btn(label,fn,cls=''){return '<button lang="en" dir="ltr" class="'+cls+'" onclick="'+fn+'">'+label+'</button>'}
-function cleanup(){speechSynthesisSafe()?.cancel();urls.forEach(URL.revokeObjectURL);urls=[]}function speechSynthesisSafe(){return window.speechSynthesis}
-function speechSynthesisSafe(){return window.speechSynthesis}
-function answered(i,a=state){let v=a.ans[i];return Q[i].type==='voice'?!!v:Q[i].type==='match'?v?.length===2&&v.every(Number.isInteger):Q[i].type==='order'?v?.length===Q[i].opts.length:!!v?.length}
-function audioTag(blob){if(!(blob instanceof Blob))return '';let u=URL.createObjectURL(blob);urls.push(u);return '<audio controls src="'+u+'"></audio>'}
-function chip(s,i,add=true){return '<button class="chip" draggable="'+add+'" ondragstart="drag='+i+'" onclick="tile('+i+','+add+')">'+s+'</button>'}
-function tile(i,add){if(!active())return;let v=state.ans[idx]||[];state.ans[idx]=add?[...new Set([...v,i])]:v.filter(n=>n!==i);save();draw()}
-function dropCard(e){e.preventDefault();if(Number.isInteger(drag))tile(drag,true);drag=null}
-function options(x,v,m,j=-1){return x.opts.map((s,i)=>'<label class="option"><input type="'+(m?'checkbox':'radio')+'" name="choice'+j+'" '+(v.includes(i)?'checked':'')+' onchange="choice('+i+','+j+')"><span lang="ar">'+s+'</span></label>').join('')}
-function choice(i,j){if(!active())return;let x=Q[idx],v=state.ans[idx]||[];if(j>=0){v=Array.from({length:2},(_,k)=>k===j?i:v[k]??null)}else if(x.type==='multi'){v=v.includes(i)?v.filter(n=>n!==i):[...v,i].sort((a,b)=>a-b)}else v=[i];state.ans[idx]=v;save();draw()}
-function points(x,v){if(!Array.isArray(v))return 0;if(x.type==='match')return x.key.reduce((n,k,j)=>n+(v[j]===k?x.pts/2:0),0);return JSON.stringify(x.key)===JSON.stringify(v)?x.pts:0}
-function toData(b){return new Promise((ok,no)=>{let r=new FileReader;r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(b)})}
-async function downloadAttempt(){try{let out={...review,ans:{...review.ans}};delete out._open;for(let i of voiceIds)if(out.ans[i])out.ans[i]=await toData(out.ans[i]);let u=URL.createObjectURL(new Blob([JSON.stringify(out)],{type:'application/json'}));let link=document.createElement('a');link.href=u;link.download='اختبار-'+out.id.slice(0,8)+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(u),3000)}catch{alert('تعذّر تنزيل الملف. حاول مرة أخرى.')}}
-async function shareResult(){const total=Q.reduce((n,x,i)=>n+points(x,review.ans[i]),0);const maximum=Q.reduce((n,x)=>n+x.pts,0);const text=`نتيجة اختبار اللغة العربية: ${num(total)} من ${num(maximum)} درجة (${num(maximum?total*100/maximum:0)}٪)`;try{if(navigator.share){await navigator.share({title:'نتيجة اختبار اللغة العربية',text})}else{await navigator.clipboard.writeText(text);alert('تم نسخ النتيجة. أرسلها إلى المعلم.')}}catch(e){if(e.name!=='AbortError')alert('تعذّرت المشاركة. يمكنك أخذ لقطة شاشة للنتيجة وإرسالها.')}}
-const app=document.querySelector('#app'),clock=document.querySelector('#clock'),esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),num=n=>Number(n).toLocaleString('ar-EG',{maximumFractionDigits:1});
-let db,state,idx=0,urls=[],drag=null,recording=null,review,requestId=0,requesting=false,finishing=null,recStart=0,preview=false,micNote='',testBlob=null,oldAttempt=false;
-function timeFor(i){
-  const item=Q[i];
-  if(!item)return 0;
-  if(item.s===2||item.s===4)return 180;
-  return i<2?60:70;
-}
-const voiceIds=Q.map((q,i)=>q.type==='voice'?i:-1).filter(i=>i>=0);
-const stamp=ms=>{let s=Math.max(0,Math.ceil(ms/1000));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
-function home(){useAttempt(state);cleanup();preview=false;clock.textContent='اختبار MCQ';const launch=btn(state?.done?'عرض النتيجة':state?'استئناف الاختبار':'ابدأ الاختبار','start()','primary');
-app.innerHTML=`<section class="hero landing"><div class="intro"><small>المستوى الأول · اختيار من متعدد</small><h1>اختبار اللغة العربية</h1><div class="facts" dir="rtl" lang="ar"><span><b>${Q.length}</b> سؤال</span><span><b>٦٠</b> دقيقة</span></div>${launch}</div><div class="cover" aria-hidden="true"><div class="volume"><small>العربية في بيوتكم</small><strong>ع</strong><span>MCQ &nbsp; / &nbsp; A1</span></div></div></section>`}
-function scripts(){if(!state)Q.splice(0,Q.length,...bank);app.innerHTML='<section class="card"><h2>نصوص الاستماع للمعلّم</h2>'+Q.map((x,i)=>x.audio?'<p>'+x.title+'<br><b class="ar">'+x.audio+'</b></p>':'').join('')+btn('Back','home()')+'</section>'}
-function speak(t){const syn=speechSynthesisSafe(),voice=syn?.getVoices().find(v=>/^ar(?:[-_]|$)/i.test(v.lang));if(!voice){alert('الصوت العربي غير متاح على هذا الجهاز. استمع إلى قراءة المعلّم.');return}syn.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=.85;u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))alert('تعذّر تشغيل الصوت. استمع إلى قراءة المعلّم.')};syn.speak(u)}
-function start(){if(state?.done&&state.format==='afb-mcq-v1')return result(state);if(state&&state.format!=='afb-mcq-v1')state=null;if(state?.done)return result(state);if(!state){let now=Date.now();state={order:makeOrder(),format:'afb-mcq-v1',id:crypto.randomUUID?.()||String(now),end:now+3600000,due:now+timeFor(0)*1000,idx:0,ans:{},grades:{},done:false};save()}useAttempt(state);idx=state.idx;draw();tick()}
-function active(){return !preview&&state&&!state.done&&Date.now()<Math.min(state.due,state.end)}
-function next(){if(!active()||finishing)return;if(!answered(idx)&&!recording&&!confirm('Continue without answering this question?'))return;advance(false)}
-async function advance(expired){if(finishing)return;finishing=true;cancelPending();try{await stopRec();let now=Date.now();do{idx++;state.due=(expired?state.due:now)+timeFor(idx)*1000}while(idx<Q.length&&now>=state.due);state.idx=idx;state.done=idx>=Q.length||now>=state.end;micNote='';save();if(state.done)result(state);else draw()}finally{finishing=null}}
-function tick(){if(!state||state.done||preview)return;if(Date.now()>=Math.min(state.end,state.due)){advance(true);return}clock.textContent='Exam time · '+stamp(state.end-Date.now());let box=document.querySelector('#qtime');if(box)box.textContent=stamp(state.due-Date.now());if(recording)micStatus()}
-function draw(){cleanup();const x=Q[idx],v=state.ans[idx]||[];let body='';if(x.s===1)body+='<details open><summary><span lang="en" dir="ltr">Reading Passage</span> · أُسْرَتِي وَيَوْمِي</summary><blockquote class="ar">'+passage+'</blockquote></details>';if(x.audio)body+=btn('Play Audio','speak(Q[idx].audio)');if(x.type==='order')body+='<p>اسحب الكلمات أو اضغط عليها بالترتيب. اضغط على الكلمة مرة أخرى لحذفها.</p><div>'+x.opts.map((s,i)=>v.includes(i)?'':chip(s,i)).join('')+'</div><div class="zone" ondragover="event.preventDefault()" ondrop="dropCard(event)">'+v.map(i=>chip(x.opts[i],i,false)).join('')+'</div>';else if(x.type==='match')body+=['٨:١٥','٨:٣٠'].map((t,j)=>'<fieldset><legend>'+t+'</legend>'+options(x,[v[j]],false,j)+'</fieldset>').join('');else if(x.type==='voice')body+=(x.opts[0]?'<blockquote class="ar">'+x.opts[0]+'</blockquote>':'')+micUI(v);else body+=(x.type==='multi'?'<p>اختر كلّ الإجابات الصحيحة.</p>':'')+options(x,v,x.type==='multi');app.innerHTML='<div class="clockbox"><b>'+sections[x.s]+'</b><span class="timer" lang="en" dir="ltr">Question time <b id="qtime">'+stamp(state.due-Date.now())+'</b></span></div><progress aria-label="Exam progress" value="'+idx+'" max="'+Q.length+'"></progress><section class="card question"><small>السؤال '+num(idx+1)+' من '+num(Q.length)+'</small><h2>'+x.title+'</h2>'+body+'</section>'+btn(idx===Q.length-1?'Submit Exam':'Next Question','next()','primary');micStatus()}
-function micUI(blob){return '<div class="slot"><button lang="en" dir="ltr" class="primary record" id="record" onclick="toggleVoice()">Record</button><p id="micstatus" role="status"></p><div id="media">'+audioTag(blob)+'</div></div>'}
-function micStatus(){const b=document.querySelector('#record');if(!b)return;
- b.disabled=!!recording&&recording.r.state!=='recording';
- b.textContent=recording?'Stop':requesting?'Cancel': 'Record';
- document.querySelector('#micstatus').textContent=recording?'Recording · '+stamp(Date.now()-recStart):requesting?'Allow microphone access in your browser.':micNote||'اضغط للتسجيل، ثم أوقف التسجيل واستمع إلى صوتك.';
-}
-let needsWindow=false;
-function toggleVoice(){
- if(recording)return stopRec();
- if(requesting){cancelPending();micNote='';micStatus();return}
- const policy=document.permissionsPolicy||document.featurePolicy;
- if(window.top!==window.self&&(needsWindow||!policy?.allowsFeature('microphone'))){
-   const url=new URL(location.href);url.hash='microphone';const popup=window.open(url,'afb_microphone','width=520,height=520');
-   if(!popup){micNote='Allow the recorder window and press Record again.';micStatus();return}
-   const owner=idx,test=preview;let resolve;const done=new Promise(ok=>resolve=ok);
-   const r={state:'recording',stop(){r.state='inactive';popup.postMessage({type:'afb-stop'},location.origin);setTimeout(closeSession,2500)}};
-   const session={r,done};recording=session;recStart=Date.now();micStatus();
-   function closeSession(){window.removeEventListener('message',receive);clearInterval(watch);if(recording===session)recording=null;if(!popup.closed)popup.close();micStatus();resolve()}
-   function receive(e){if(e.source!==popup||e.origin!==location.origin)return;if(e.data?.type==='afb-ready'){popup.postMessage({type:'afb-start'},location.origin);return}if(e.data?.type==='afb-clip'){if(e.data.blob instanceof Blob&&e.data.blob.size)setClip(e.data.blob,test,owner);closeSession()}else if(e.data?.type==='afb-error'){micNote=e.data.message;closeSession()}}
-   window.addEventListener('message',receive);const watch=setInterval(()=>{if(popup.closed)closeSession()},250);return
- }
- return rec()
-}
-function testMic(){preview=true;micNote='';app.innerHTML='<section class="card"><h2>Test Microphone</h2>'+micUI(testBlob)+btn('Back','exitTest()')+'</section>';micStatus()}
-function cancelPending(){requestId++;requesting=false}
-async function exitTest(){cancelPending();await stopRec();home()}
-function setClip(b,test,i){if(recorderWindow){window.opener.postMessage({type:'afb-clip',blob:b},location.origin);return}if(test)testBlob=b;else{state.ans[i]=b;save()}micNote='تمّ حفظ الصوت. اضغط على التشغيل للاستماع.';cleanup();let el=document.querySelector('#media');if(el)el.innerHTML=audioTag(b);micStatus()}
-function createRecorder(stream){
- if(window.MediaRecorder){try{return new MediaRecorder(stream)}catch{}}
- const Audio=window.AudioContext||window.webkitAudioContext;
- if(!Audio)throw Error('unsupported');
- const context=new Audio(),input=context.createMediaStreamSource(stream),processor=context.createScriptProcessor(4096,1,1),mute=context.createGain(),samples=[];
- mute.gain.value=0;
- const r={state:'inactive',mimeType:'audio/wav',start(){
-   r.state='recording';processor.onaudioprocess=e=>samples.push(new Float32Array(e.inputBuffer.getChannelData(0)));
-   input.connect(processor);processor.connect(mute);mute.connect(context.destination);context.resume().catch(()=>r.onerror?.());
- },stop(){
-   if(r.state!=='recording')return;r.state='inactive';processor.disconnect();input.disconnect();mute.disconnect();
-   let count=samples.reduce((n,x)=>n+x.length,0),buf=new ArrayBuffer(44+count*2),v=new DataView(buf);
-   function tag(at,t){for(let i=0;i<t.length;i++)v.setUint8(at+i,t.charCodeAt(i))}
-   tag(0,'RIFF');v.setUint32(4,36+count*2,true);tag(8,'WAVE');tag(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,context.sampleRate,true);v.setUint32(28,context.sampleRate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);tag(36,'data');v.setUint32(40,count*2,true);
-   let pos=44;for(const chunk of samples)for(const n of chunk){v.setInt16(pos,Math.max(-1,Math.min(1,n))*32767,true);pos+=2}
-   context.close().catch(()=>{});r.ondataavailable({data:new Blob([buf],{type:r.mimeType})});queueMicrotask(()=>r.onstop())
- }};return r
-}
-async function rec(){if(recording||requesting||(!preview&&!active()))return;const token=++requestId,test=preview,i=idx;requesting=true;micNote='';micStatus();let stream;
-try{if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia)throw new Error('unsupported');stream=await navigator.mediaDevices.getUserMedia({audio:true});if(token!==requestId||(!test&&!active())){stream.getTracks().forEach(t=>t.stop());return}
-const r=createRecorder(stream),chunks=[];let resolve;const done=new Promise(ok=>resolve=ok);recording={r,done};recStart=Date.now();r.ondataavailable=e=>{if(e.data?.size)chunks.push(e.data)};r.onerror=()=>{micNote='تعذّر التسجيل. حاول مرة أخرى.';if(r.state==='recording')r.stop()};r.onstop=()=>{clearTimeout(limit);stream.getTracks().forEach(t=>t.stop());recording=null;let blob=new Blob(chunks,{type:r.mimeType||chunks[0]?.type||'audio/webm'});if(blob.size)setClip(blob,test,i);else micNote='لم يصل صوت. تأكّد من الميكروفون وحاول مرة أخرى.';micStatus();resolve()};let limit;r.start(250);limit=setTimeout(()=>stopRec(),test?180000:Math.max(1,Math.min(state.due,state.end)-Date.now()))
-}catch(e){stream?.getTracks().forEach(t=>t.stop());recording=null;if(e.name==='NotAllowedError'&&window.self!==window.top)needsWindow=true;micNote=e.name==='NotAllowedError'?'لم يُسمح باستخدام الميكروفون. افتح الاختبار في نافذة مستقلة واسمح بالميكروفون في إعدادات الموقع، ثم حاول مرة أخرى.':e.name==='NotFoundError'?'لم نجد ميكروفونًا. صِل الميكروفون ثم حاول مرة أخرى.':'تعذّر بدء التسجيل. افتح الاختبار في متصفّح يدعم التسجيل ثم حاول مرة أخرى.'}finally{if(token===requestId)requesting=false;micStatus()}}
-function stopRec(){const session=recording;if(!session)return Promise.resolve();if(session.r.state==='recording')session.r.stop();micStatus();return session.done}
-const rubrics=[['نطق الحروف','الحركات والكلمات','وضوح القراءة'],['صحّة الوقت المذكور','مناسبة الجواب للسؤال','وضوح النطق']];
-function result(a,edit=false){useAttempt(a);cleanup();review=a;clock.textContent='النتيجة';const total=Q.reduce((n,x,i)=>n+points(x,a.ans[i]),0);const maximum=Q.reduce((n,x)=>n+x.pts,0);const percent=maximum?total*100/maximum:0;app.innerHTML='<section class="hero"><small>نتيجة اختبار اللغة العربية</small><h1>النسبة النهائية</h1><div class="percent>'+num(percent)+'٪</div><p>'+num(total)+' من '+num(maximum)+' درجة · '+(percent>=80?'ناجح':'يحتاج إلى مزيد من التدريب')+'</p></section><section class="card"><h2>النتيجة</h2><p>شارك النتيجة مع المعلم، أو خذ لقطة شاشة منها.</p>'+btn('مشاركة النتيجة','shareResult()','primary')+btn('الصفحة الرئيسية','home()')+'</section>'}
-function mark(i,j,v){(review.grades[i]??=[null,null,null])[j]=v===''?null:Number(v);result(review,true)}
-function fresh(){if(confirm('Start a new exam on this device? Download your current result first.')){state=null;start()}}
-async function importAttempt(el){try{const f=el.files[0];if(!f||f.size>100*1024*1024)throw 0;let a=JSON.parse(await f.text());if(a.format!=='afb-mcq-v1'||!a.done||typeof a.id!=='string'||!a.ans)throw 0;result(a,false)}catch{alert('تعذّر فتح ملف النتيجة. اختر ملف اختبار الاختيار من متعدد الصحيح.')}}
-const recorderWindow=location.hash==='#microphone'&&!!window.opener;
-if(recorderWindow){
- testMic();app.querySelector('button[onclick="exitTest()"]')?.remove();
- window.addEventListener('message',e=>{if(e.source!==window.opener||e.origin!==location.origin)return;if(e.data?.type==='afb-start'){rec();return}if(e.data?.type==='afb-stop'){cancelPending();if(recording)stopRec();else window.opener.postMessage({type:'afb-error',message:'Recording did not start.'},location.origin)}});
- window.opener.postMessage({type:'afb-ready'},location.origin);
-}else beginDB().then(async()=>{try{oldAttempt=(await indexedDB.databases()).some(d=>d.name==='afb-a1-assess-v1')}catch{}if(state&&!state.done)start();else home()}).catch(()=>app.textContent='تعذّر حفظ الإجابات. افتح الاختبار في نافذة متصفّح عادية.');speechSynthesisSafe()?.getVoices();setInterval(()=>{tick();if(preview&&recording)micStatus()},250);
+q(0,'one','مَا الْعَدَدُ ٦٠ بِالْعَرَبِيَّةِ؟',['سبعون','ستون','ثمانون'],[1],3);q(0,'one','كَيْفَ نَقُولُ ٢١ بِالْعَرَبِيَّةِ؟',['عشرون وواحد','سبعون','واحد وعشرون'],[2],3);q(0,'one','مَا مُذَكَّرُ «خَضْرَاءُ»؟',['أَحْمَرُ','أَخْضَرُ','أَزْرَقُ'],[1],3);q(0,'one','أَيْنَ الصِّفَةُ فِي «وَجْهٌ جَمِيلٌ»؟',['وجه','جميل','لا صفة'],[1],3);q(0,'one','نَسْأَلُ بِمَتَى عَنِ …',['المكان','الزمان','العدد'],[1],3);q(0,'one','الْيَوْمُ بَعْدَ الْإِثْنَيْنِ هُوَ …',['الجمعة','الثلاثاء','الأحد'],[2],3);q(0,'one','أَيْنَ يَدْرُسُ الطَّالِبُ؟',['في بيته','في معهد اللغة العربية','في الحقيبة'],[1],3);q(0,'one','مَعَ مَنْ يَسْكُنُ الطَّالِبُ؟',['مع الأستاذ','مع زملائه','مع أسرته'],[2],3);q(0,'one','مَتَى يَبْدَأُ الدَّرْسُ؟',['الساعة السادسة','الساعة الثامنة','الساعة العاشرة'],[1],3);q(0,'one','مَتَى يَنْتَهِي الدَّرْسُ؟',['العاشرة','السادسة','الثامنة'],[0],3);q(0,'one','كَيْفَ بَيْتُ الطَّالِبِ؟',['جميل ونظيف','كبير وثقيل','قديم وصغير'],[0],3);q(0,'one','مَاذَا يَدْرُسُ الطَّالِبُ؟',['اللغة العربية','الرياضيات فقط','التاريخ فقط'],[0],3);q(0,'one','مَنْ فِي أُسْرَةِ الطَّالِبِ؟',['أستاذه','أبوه وأمه','صديقه'],[1],3);q(0,'one','مَا اسْمُ عَالَمَةِ الرَّبْطِ الْمَعْرُوفَةِ؟',['ون','أن','فِي'],[1],3);q(0,'one','أَيْنَ نَضَعُ حَرْفَ الْجَرِّ؟',['قبل الاسم','بعد الفعل','في آخر الجملة'],[0],3);q(0,'one','مَا الْجَمْعُ مِنْ «كِتَابٌ»؟',['كتب','كاتب','كتابة'],[0],3);q(0,'one','مَا مُؤَنَّثُ «طَالِبٌ»؟',['طالبة','طالبان','طلاب'],[0],3);q(0,'one','اخْتَرِ الْفِعْلَ: «يَدْرُسُ زَيْدٌ اللُّغَةَ».',['يدرس','زيد','اللغة'],[0],3);q(0,'one','اخْتَرِ الْحَرْفَ فِي «أَذْهَبُ إِلَى الْمَعْهَدِ».',['أذهب','إلى','المعهد'],[1],3);q(0,'one','اخْتَرِ الاسْمَ فِي «حَمَلَ عَلِيٌّ حَقِيبَتَهُ».',['حمل','علي','حقيبته'],[1],3);q(0,'one','مَا ضِدُّ «جَمِيلٌ»؟',['قبيح','طويل','نظيف'],[0],3);q(0,'one','مَا ضِدُّ «نَظِيفٌ»؟',['وسخ','قريب','جميل'],[0],3);q(0,'one','كَمْ يَوْمًا فِي الْأُسْبُوعِ؟',['٥','٦','٧'],[2],3);q(0,'one','مَا الشَّهْرُ بَعْدَ رَجَبٍ؟',['شعبان','رمضان','محرم'],[0],3);q(0,'one','اخْتَرِ جُمْلَةً صَحِيحَةً.',['البيت نظيف','البيت نظيفين','البيت نظيفون'],[0],3);q(0,'one','مَا الاسْمُ فِي «دَفْتَرُ زَيْدٍ جَمِيلٌ»؟',['دفتر','جميل','لا شيء'],[0],3);q(0,'one','اخْتَرِ الصِّفَةَ الْمُنَاسِبَةَ لِـ «شَمْسٌ».',opts:['ساطعة','ساطع','ساطعون'],[0],3);q(0,'one','اخْتَرِ حَرْفَ الْجَرِّ.',['من','كتابه','درس'],[0],3);q(0,'one','مَاذَا نَقُولُ بِالْعَرَبِيَّةِ لِـ «bag»؟',["حقيبة","ساعة","نافذة"],[0],3);q(0,'one','اخْتَرِ الْفِعْلَ الْمُنَاسِبَ: «الطَّالِبُ … إِلَى الْمَعْهَدِ».',['يذهب','يدرسون','جميلة'],[0],3);
+const orderQuestions=[
+{title:'رتِّب الجملة الصحيحة',words:['كثيرًا','أحب','أسرتي'],key:['أحب','أسرتي','كثيرًا']},
+{title:'رتِّب الجملة الصحيحة',words:['أذهب','إلى','المعهد','بعد','الفطور'],key:['بعد','الفطور','أذهب','إلى','المعهد']},
+{title:'رتِّب الجملة الصحيحة',words:['جديد','طالب','أنا'],key:['أنا','طالب','جديد']},
+{title:'رتِّب الجملة الصحيحة',words:['المعهد','في','يدرس','زيد','اللغة'],key:['زيد','يدرس','اللغة','في','المعهد']},
+{title:'رتِّب الجملة الصحيحة',words:['جميلة','غرفتي','نظيفة','و'],key:['غرفتي','جميلة','و','نظيفة']},
+{title:'رتِّب الجملة الصحيحة',words:['مع','تأكل','الطالبة','أسرتها','الفطور'],key:['الطالبة','تأكل','الفطور','مع','أسرتها']},
+{title:'رتِّب الجملة الصحيحة',words:['الصغيرة','الحقيبة','جميلة','هذه'],key:['هذه','الحقيبة','جميلة','الصغيرة']},
+{title:'رتِّب الجملة الصحيحة',words:['الصباح','في','الساعة','السادسة','أستيقظ'],key:['أستيقظ','في','الساعة','السادسة','صباحا']},
+{title:'رتِّب الجملة الصحيحة',words:['المعهد','من','يخرج','الطالب','العاشرة','في'],key:['الطالب','يخرج','من','المعهد','في','العاشرة']},
+{title:'رتِّب الجملة الصحيحة',words:['والكراسة','القلم','معي','الكتاب','في','الحقيبة'],key:['معي','الكتاب','والقلم','والكراسة','في','الحقيبة']},
+{title:'رتِّب الجملة الصحيحة',words:['المنزل','من','إلى','يمشي','علي','المدرسة'],key:['علي','يمشي','من','المنزل','إلى','المدرسة']},
+{title:'رتِّب الجملة الصحيحة',words:['العربية','لغة','سهلة','هي','اللغات'],key:['العربية','لغة','سهلة','هي','اللغات']},
+{title:'رتِّب الجملة الصحيحة',words:['البيت','في','يلعب','الأولاد','الحديقة'],key:['الأولاد','يلعبون','في','حديقة','البيت']}
+];
+const mcqQuestions=[
+{title:'مَا الْعَدَدُ ٦٠ بِالْعَرَبِيَّةِ؟',opts:['سبعون','ستون','ثمانون'],key:1},
+{title:'كَيْفَ نَقُولُ ٢١ بِالْعَرَبِيَّةِ؟',opts:['عشرون وواحد','واحد وعشرون','سبعون'],key:1},
+{title:'مَا مُذَكَّرُ «خَضْرَاءُ»؟',opts:['أحمر','أخضر','أزرق'],key:1},
+{title:'أَيْنَ الصِّفَةُ فِي «وَجْهٌ جَمِيلٌ»؟',opts:['وجه','جميل','لا صفة'],key:1},
+{title:'نَسْأَلُ بِمَتَى عَنِ …',opts:['المكان','الزمان','العدد'],key:1},
+{title:'الْيَوْمُ بَعْدَ الْإِثْنَيْنِ هُوَ …',opts:['الجمعة','الثلاثاء','الأحد'],key:1},
+{title:'أَيْنَ يَدْرُسُ الطَّالِبُ؟',opts:['في بيته','في معهد اللغة العربية','في الحقيبة'],key:1},
+{title:'مَعَ مَنْ يَسْكُنُ الطَّالِبُ؟',opts:['مع الأستاذ','مع زملائه','مع أسرته'],key:2},
+{title:'مَتَى يَبْدَأُ الدَّرْسُ؟',opts:['الساعة السادسة','الساعة الثامنة','الساعة العاشرة'],key:1},
+{title:'مَتَى يَنْتَهِي الدَّرْسُ؟',opts:['العاشرة','السادسة','الثامنة'],key:0},
+{title:'كَيْفَ بَيْتُ الطَّالِبِ؟',opts:['جميل ونظيف','كبير وثقيل','قديم وصغير'],key:0},
+{title:'مَاذَا يَدْرُسُ الطَّالِبُ؟',opts:['اللغة العربية','الرياضيات فقط','التاريخ فقط'],key:0},
+{title:'مَنْ فِي أُسْرَةِ الطَّالِبِ؟',opts:['أستاذه','أبوه وأمه','صديقه'],key:1},
+{title:'أَيْنَ نَضَعُ حَرْفَ الْجَرِّ؟',opts:['قبل الاسم','بعد الفعل','في آخر الجملة'],key:0},
+{title:'مَا الْجَمْعُ مِنْ «كِتَابٌ»؟',opts:['كتب','كاتب','كتابة'],key:0},
+{title:'مَا مُؤَنَّثُ «طَالِبٌ»؟',opts:['طالبة','طالبان','طلاب'],key:0},
+{title:'اخْتَرِ الْفِعْلَ: «يَدْرُسُ زَيْدٌ اللُّغَةَ».',opts:['يدرس','زيد','اللغة'],key:0},
+{title:'اخْتَرِ الْحَرْفَ فِي «أَذْهَبُ إِلَى الْمَعْهَدِ».',opts:['أذهب','إلى','المعهد'],key:1},
+{title:'اخْتَرِ الاسْمَ فِي «حَمَلَ عَلِيٌّ حَقِيبَتَهُ».',opts:['حمل','علي','حقيبته'],key:1},
+{title:'مَا ضِدُّ «جَمِيلٌ»؟',opts:['قبيح','طويل','نظيف'],key:0},
+{title:'مَا ضِدُّ «نَظِيفٌ»؟',opts:['وسخ','قريب','جميل'],key:0},
+{title:'كَمْ يَوْمًا فِي الْأُسْبُوعِ؟',opts:['٥','٦','٧'],key:2},
+{title:'اخْتَرِ جُمْلَةً صَحِيحَةً.',opts:['البيت نظيف','البيت نظيفين','البيت نظيفون'],key:0},
+{title:'مَا الاسْمُ فِي «دَفْتَرُ زَيْدٍ جَمِيلٌ»؟',opts:['دفتر','جميل','لا شيء'],key:0},
+{title:'اخْتَرِ الصِّفَةَ الْمُنَاسِبَةَ لِـ «شَمْسٌ».',opts:['ساطعة','ساطع','ساطعون'],key:0},
+{title:'اخْتَرِ حَرْفَ الْجَرِّ.',opts:['من','كتابه','درس'],key:0},
+{title:'مَاذَا نَقُولُ بِالْعَرَبِيَّةِ لِـ «bag»؟',opts:['حقيبة','ساعة','نافذة'],key:0},
+{title:'اخْتَرِ الْفِعْلَ الْمُنَاسِبَ: «الطَّالِبُ … إِلَى الْمَعْهَدِ».',opts:['يذهب','يدرسون','جميلة'],key:0},
+{title:'مَا الْعَدَدُ ٨٠ بِالْعَرَبِيَّةِ؟',opts:['سبعون','ثمانون','ستون'],key:1},
+{title:'اخْتَرِ الْمُؤَنَّثَ فِي «هٰذِهِ زَهْرَةٌ …».',opts:['أحمر','حمراء','أخضر'],key:1}
+];
+const classifyQuestions=[
+{passage:'يَذْهَبُ مُحَمَّدٌ إِلَى الْمَدْرَسَةِ بِالْحَافِلَةِ.',cards:['يذهب','محمد','إلى'],slots:['اسم','فعل','حرف'],key:['محمد','يذهب','إلى']},
+{passage:'تَقْرَأُ سَارَةُ الْقُرْآنَ فِي الْمَسْجِدِ مَعَ أُخْتِهَا.',cards:['تقرأ','سارة','في'],slots:['اسم','فعل','حرف'],key:['سارة','تقرأ','في']}
+];
+const app=document.querySelector('#app'),clock=document.querySelector('#clock'),esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),num=n=>Number(n).toLocaleString('ar-EG',{maximumFractionDigits:2});
+const allQuestions=[...mcqQuestions.map(x=>({type:'mcq',...x})),...orderQuestions.map(x=>({type:'order',...x})),...classifyQuestions.map(x=>({type:'classify',...x}))];
+let state=null,idx=0,dragCard=null,dragIndex=null,review=null;
+function btn(label,fn,cls=''){return '<button class="'+cls+'" onclick="'+fn+'">'+label+'</button>'}
+function answered(i){const a=state?.ans?.[i];if(!a)return false;if(allQuestions[i].type==='classify')return a.length===3&&a.every(x=>x!==null);if(allQuestions[i].type==='order')return a.length===allQuestions[i].words.length;return Number.isInteger(a)}
+function save(){if(state)localStorage.setItem('afb-45-mcq-v1',JSON.stringify(state))}
+function home(){clock.textContent='A1 · MCQ';app.innerHTML='<section class="hero landing"><div class="intro"><small>المستوى الأول · اختبار شامل</small><h1>اختبار اللغة العربية</h1><div class="facts" dir="rtl"><span><b>45</b> سؤال</span><span><b>60</b> دقيقة</span></div>'+btn(state&&!state.done?'استئناف الاختبار':'ابدأ الاختبار','start()','primary')+'</div></section><section class="card"><h2>أقسام الاختبار</h2><div class="grid"><div class="mini"><b>اختيار من متعدد</b><br>30 سؤالًا</div><div class="mini"><b>ترتيب الجمل</b><br>13 سؤالًا</div><div class="mini"><b>تحليل الفقرة</b><br>سؤالان</div></div></section>'}
+function start(){if(!state||state.done||state.format!=='afb-45-v1'){const now=Date.now();state={format:'afb-45-v1',id:String(now),idx:0,ans:{},end:now+3600000,done:false};save()}idx=state.idx||0;draw();tick()}
+function mcqChoice(i){if(!state||state.done)return;state.ans[idx]=i;save();draw()}
+function orderCard(word,index,remove=false){if(!state||state.done)return;const q=allQuestions[idx],v=state.ans[idx]||[];if(remove){const p=v.findIndex(n=>n===index);if(p>=0)v.splice(p,1)}else if(!v.includes(index))v.push(index);state.ans[idx]=v;save();draw()}
+function dropOrder(e){e.preventDragDefault?.();e.preventDefault();if(dragIndex!==null)orderCard(allQuestions[idx].words[dragIndex],dragIndex,false);dragIndex=null}
+function classifyCard(index,slot){if(!state||state.done)return;const q=allQuestions[idx],v=state.ans[idx]||[null,null,null];v[slot]=q.cards[index];state.ans[idx]=v;save();draw()}
+function dragClassify(e,index){dragCard=index}
+function dropClassify(e,slot){e.preventDefault();if(dragCard!==null)classifyCard(dragCard,slot);dragCard=null}
+function draw(){if(!state||state.done)return;const q=allQuestions[idx],v=state.ans[idx];let body='';if(q.type==='mcq'){body='<div>'+q.opts.map((o,i)=>'<label class="option"><input type="radio" name="mcq" '+(v===i?'checked':'')+' onchange="mcqChoice('+i+')"><span>'+esc(o)+'</span></label>').join('')+'</div>'}else if(q.type==='order'){const chosen=v||[];body='<p>اسحب الكروت أو اضغط عليها لترتيب الجملة.</p><div dir="rtl">'+q.words.map((w,i)=>chosen.includes(i)?'':'<button class="chip" draggable="true" ondragstart="dragIndex='+i+'" onclick="orderCard(\''+esc(w)+'\','+i+',false)">'+esc(w)+'</button>').join('')+'</div><div class="zone" ondragover="event.preventDefault()" ondrop="dropOrder(event)">'+chosen.map(i=>'<button class="chip" onclick="orderCard(\''+esc(q.words[i])+'\','+i+',true)">'+esc(q.words[i])+'</button>').join('')+'</div>'}else{const placed=v||[null,null,null];body='<blockquote class="ar">'+esc(q.passage)+'</blockquote><p>اسحب كل كلمة إلى خانة اسم أو فعل أو حرف.</p><div class="grid">'+q.cards.map((c,i)=>'<button class="chip" draggable="true" ondragstart="dragCard='+i+'">'+esc(c)+'</button>').join('')+'</div><div class="grid">'+q.slots.map((s,i)=>'<div class="slot" ondragover="event.preventDefault()" ondrop="dropClassify(event,'+i+')"><b>'+esc(s)+'</b><div class="zone">'+(placed[i]?esc(placed[i]):'اسحب هنا')+'</div></div>').join('')+'</div>'}app.innerHTML='<div class="clockbox"><b>'+({mcq:'اختيار من متعدد',order:'ترتيب الجمل',classify:'تحليل الفقرة'})[q.type]+'</b><span class="timer">السؤال '+(idx+1)+' من 45 · <b id="qtime"></b></span></div><progress value="'+idx+'" max="45"></progress><section class="card question"><small>'+({mcq:'اختر إجابة واحدة',order:'رتّب الكلمات',classify:'اسحب الكلمات إلى الأماكن المناسبة'})[q.type]+'</small><h2>'+esc(q.title||'حلّل الفقرة التالية')+'</h2>'+body+'</section><div class="spread row">'+(idx>0?btn('السابق','prev()'):'<span></span>')+btn(idx===44?'إنهاء الاختبار':'السؤال التالي','next()','primary')+'</div>';tick()}
+function prev(){if(!state||idx===0)return;idx--;state.idx=idx;save();draw()}
+function next(){if(!answered(idx)&&!confirm('هل تريد الانتقال من هذا السؤال دون الإجابة؟'))return;idx++;if(idx>=allQuestions.length){state.done=true;state.idx=idx;save();result();return}state.idx=idx;save();draw()}
+function tick(){if(!state||state.done)return;const left=Math.max(0,state.end-Date.now());clock.textContent='الوقت '+Math.ceil(left/60000)+' د';const box=document.querySelector('#qtime');if(box)box.textContent=Math.floor(left/60000)+':'+String(Math.ceil((left/1000)%60)).padStart(2,'0');if(left<=0&&!state.done){state.done=true;save();result()}}
+function points(){let total=0;for(let i=0;i<allQuestions.length;i++){const q=allQuestions[i],a=state?.ans?.[i];if(q.type==='mcq'&&a===q.key)total++;else if(q.type==='order'&&JSON.stringify((a||[]).map(i=>q.words[i]))===JSON.stringify(q.key))total++;else if(q.type==='classify'&&JSON.stringify(a||[])===JSON.stringify(q.key))total++}return total}
+async function shareResult(){const total=points(),percent=total*100/45,text='نتيجة اختبار اللغة العربية: '+total+' من 45 ('+percent.toFixed(1)+'٪)';try{if(navigator.share)await navigator.share({title:'نتيجة الاختبار',text});else{await navigator.clipboard.writeText(text);alert('تم نسخ النتيجة')}}catch(e){if(e.name!=='AbortError')alert('خذ لقطة شاشة للنتيجة وأرسلها إلى المعلم.')}}
+function result(){clock.textContent='النتيجة';const total=points(),percent=total*100/45;app.innerHTML='<section class="hero"><small>نتيجة اختبار اللغة العربية</small><h1>النسبة النهائية</h1><div class="percent">'+percent.toFixed(1)+'٪</div><p>'+total+' من 45 درجة · '+(percent>=80?'ناجح':'يحتاج إلى مزيد من التدريب')+'</p></section><section class="card"><h2>النتيجة</h2><p>شارك النتيجة مع المعلم أو خذ لقطة شاشة.</p>'+btn('مشاركة النتيجة','shareResult()','primary')+btn('الصفحة الرئيسية','home()')+'</section>'}
+setInterval(tick,250);try{const saved=localStorage.getItem('afb-45-mcq-v1');if(saved){const s=JSON.parse(saved);if(s.format==='afb-45-v1'&&!s.done)state=s}}catch{}home();
 </script></html>

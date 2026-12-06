@@ -30,28 +30,24 @@ q(3,'one','أَذْهَبُ إِلَى الْمَعْهَدِ … الْفُطُ
 q(3,'one','الْغُرْفَةُ … وَنَظِيفَةٌ.',['جَمِيلَةٌ','طَوِيلٌ','سَرِيعٌ'],[0],2);
 Q.sort((a,b)=>a.s-b.s);
 for(const x of Q)x.pts=x.type==='voice'?15:x.type==='match'||x.title.includes('حَقِيبَةِ الطَّالِبِ')?3:2;
-const originals=Q.slice();
-const bank=originals.map(x=>({...x}));
-function replaceItem(i,title,opts,key,audio='',type='one'){bank[i]={...bank[i],title,opts,key,audio,type}}
-// Keep a single clock activity. The source passage and grammar exercises supply the other tasks.
+const fullBank=Q.map(x=>({...x}));
+function replaceItem(i,title,opts,key,audio='',type='one'){fullBank[i]={...fullBank[i],title,opts,key,audio,type}}
 replaceItem(11,'مَعَ مَنْ يَدْرُسُ الطَّالِبُ؟',['مَعَ أُسْتَاذِهِ وَزُمَلَائِهِ','مَعَ أَبِيهِ وَأُمِّهِ','مَعَ أَخِيهِ وَأُخْتِهِ'],[0]);
 replaceItem(12,'مَاذَا يَتَنَاوَلُ الطَّالِبُ مَعَ أُسْرَتِهِ؟',['الْمَاءَ','الْفُطُورَ','الْكِتَابَ'],[1]);
-replaceItem(18,'اِسْتَمِعْ. كَيْفَ الْمَاءُ؟',['بَارِدٌ','كَبِيرٌ','جَمِيلٌ'],[0],'الْمَاءُ بَارِدٌ.','listen');
-replaceItem(20,'اِسْتَمِعْ. مَنْ يَتَكَلَّمُ؟',['طَالِبَةٌ','مُعَلِّمَةٌ','مُعَلِّمٌ'],[1],'أَنَا مُعَلِّمَةٌ.','listen');
-replaceItem(23,'اِسْتَمِعْ. لِمَنِ الْحَقِيبَةُ؟',['لِلطَّالِبِ','لِلْمُعَلِّمِ','لِزَيْدٍ'],[1],'حَقِيبَةُ الْمُعَلِّمِ.','listen');
-replaceItem(24,'اِسْتَمِعْ. مَا الصِّفَةُ؟',['بَيْتٌ','كَبِيرٌ','بَابٌ'],[1],'الْبَيْتُ كَبِيرٌ.','listen');
 replaceItem(29,'اخْتَرِ الْفِعْلَ فِي «أَذْهَبُ إِلَى الْمَعْهَدِ».',['أَذْهَبُ','إِلَى','الْمَعْهَدِ'],[0]);
-replaceItem(35,'اِسْتَمِعْ وَأَجِبْ بِجُمْلَةٍ عَنْ نَفْسِكَ.',[],[],'مَا اسْمُكَ؟','voice');
-// وضع الاختبار MCQ فقط: حذف القراءة والاستماع والترتيب والكلام.
-Q.splice(0,Q.length,...Q.filter(x=>x.s===0&&(x.type==='one'||x.type==='multi')));
+const originals=fullBank.filter(x=>x.s===0&&(x.type==='one'||x.type==='multi')).map(x=>({...x,s:0}));
+for(const x of originals)delete x.x;
+const bank=originals.map(x=>({...x}));
 function shuffled(ids){let out=ids.slice();for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}return out}
-function makeOrder(){return sections.flatMap((_,s)=>shuffled(bank.map((x,i)=>x.s===s?i:-1).filter(i=>i>=0)))}
+function makeOrder(){return shuffled(bank.map((x,i)=>i))}
 function useAttempt(a){
-  if(!a?.order){Q.splice(0,Q.length,...originals);return}
-  if(a.order.length!==bank.length||new Set(a.order).size!==bank.length||!a.order.every((n,i)=>Number.isInteger(n)&&bank[n]?.s===originals[i].s))throw Error('Invalid question order');
-  Q.splice(0,Q.length,...a.order.map(i=>bank[i]));
+  if(!a?.order||a.format!=='afb-mcq-v1'||a.order.length!==bank.length||new Set(a.order).size!==bank.length||!a.order.every(n=>Number.isInteger(n)&&bank[n])){
+    Q.splice(0,Q.length,...bank.map(x=>({...x})));
+    return;
+  }
+  Q.splice(0,Q.length,...a.order.map(i=>({...bank[i]})));
 }
-function beginDB(){return new Promise((ok,no)=>{const r=indexedDB.open('afb-a1-assess-v2',1);r.onupgradeneeded=()=>r.result.createObjectStore('session');r.onsuccess=()=>{db=r.result;const g=db.transaction('session').objectStore('session').get('current');g.onsuccess=()=>{state=g.result;ok()};g.onerror=no};r.onerror=no})}
+function beginDB(){return new Promise((ok,no)=>{const r=indexedDB.open('afb-mcq-assess-v1',1);r.onupgradeneeded=()=>r.result.createObjectStore('session');r.onsuccess=()=>{db=r.result;const g=db.transaction('session').objectStore('session').get('current');g.onsuccess=()=>{state=g.result;ok()};g.onerror=no};r.onerror=no})}
 function save(){if(!db)return;const tx=db.transaction('session','readwrite');tx.objectStore('session').put(state,'current');tx.onerror=()=>alert('تعذّر الحفظ على الجهاز. تحقّق من مساحة التخزين.')}
 function btn(label,fn,cls=''){return '<button lang="en" dir="ltr" class="'+cls+'" onclick="'+fn+'">'+label+'</button>'}
 function cleanup(){speechSynthesisSafe()?.cancel();urls.forEach(URL.revokeObjectURL);urls=[]}function speechSynthesisSafe(){return window.speechSynthesis}
